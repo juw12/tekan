@@ -44,6 +44,21 @@ Commands: `/tekan` (the complaints), `/tekan headache`, `/point LI4`, `/safety`;
 `/titik`, `/aman`. The bot keeps nothing about who asks what. It is built and deployed (8 Dec 2026) but not
 started yet: it has no public address until its token is set.
 
+## Privacy
+
+No account and no server of its own. Tekan keeps three choices in your browser (the language, the pregnancy switch,
+and that you have read the safety note) and nothing else. The 3D engine and the body model are part of the app, so the
+only site it loads from is its own address on GitHub Pages, which sees your IP address like any site you visit.
+
+## Limits
+
+- The points were placed by measurement on this one body model and checked by eye and by the gates. No acupuncturist
+  or other practitioner has reviewed them.
+- The studies cited tested their own protocols. Tekan's routines were not tested as the combinations shown here.
+- The finger-width ruler is drawn for 10 of the 26 points, the ones measured from a landmark.
+- The Windows, Mac and Android apps were built and checked by the build service only. None has been started on a real
+  computer or phone yet, and the Telegram bot has not answered a real chat.
+
 ## Run it yourself
 
 No build step. Serve the folder and open it:
