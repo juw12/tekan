@@ -1,0 +1,16 @@
+{
+  "source": "MakeHuman base mesh, CC0",
+  "vertices": 13524,
+  "triangles": 27036,
+  "bodyTriangles": 26756,
+  "min": [
+    -0.49627,
+    0.0,
+    -0.10154
+  ],
+  "max": [
+    0.49627,
+    1.66589,
+    0.32147
+  ]
+}

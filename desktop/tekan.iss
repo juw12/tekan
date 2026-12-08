@@ -1,0 +1,73 @@
+; Tekan for Windows - per-user installer (no admin rights). build.py compiles it with:
+;   iscc /DAppVersion=1.0.0 /DSourceDir=<dist\Tekan> /DOutputDir=<dist> /DIconFile=<build\tekan.ico> tekan.iss
+; Installs to %LOCALAPPDATA%\Programs\Tekan, adds Tekan to the Start menu (and optionally the desktop) and lists it
+; in Settings > Apps. The window keeps its data (what you saved in it) in %LOCALAPPDATA%\Tekan, which
+; uninstalling leaves in place so a reinstall finds it again.
+
+#ifndef AppVersion
+  #define AppVersion "1.0.0"
+#endif
+#ifndef SourceDir
+  #define SourceDir "dist\Tekan"
+#endif
+#ifndef OutputDir
+  #define OutputDir "dist"
+#endif
+#ifndef IconFile
+  #define IconFile "build\tekan.ico"
+#endif
+
+[Setup]
+AppId={{E81247BA-698B-569E-A6DE-E1E1C366EEFB}
+AppName=Tekan
+AppVersion={#AppVersion}
+AppVerName=Tekan {#AppVersion}
+AppPublisher=Juwen Lie
+AppPublisherURL=https://juw12.github.io/tekan/
+AppSupportURL=https://github.com/juw12/tekan
+DefaultDirName={autopf}\Tekan
+DisableDirPage=yes
+DisableProgramGroupPage=yes
+PrivilegesRequired=lowest
+OutputDir={#OutputDir}
+OutputBaseFilename=Tekan-Windows-Setup
+SetupIconFile={#IconFile}
+UninstallDisplayIcon={app}\Tekan.exe
+UninstallDisplayName=Tekan
+Compression=lzma2
+SolidCompression=yes
+WizardStyle=modern
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+CloseApplications=no
+SetupLogging=yes
+
+[Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+
+[Files]
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[Icons]
+Name: "{userprograms}\Tekan"; Filename: "{app}\Tekan.exe"; Comment: "Acupressure you can follow on a 3D body"
+Name: "{userdesktop}\Tekan"; Filename: "{app}\Tekan.exe"; Comment: "Acupressure you can follow on a 3D body"; Tasks: desktopicon
+
+[Run]
+Filename: "{app}\Tekan.exe"; Description: "{cm:LaunchProgram,Tekan}"; Flags: nowait postinstall skipifsilent
+
+[UninstallRun]
+Filename: "{app}\Tekan.exe"; Parameters: "--stop"; Flags: runhidden waituntilterminated; RunOnceId: "StopTekan"
+
+[Code]
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  ResultCode: Integer;
+begin
+  Result := '';
+  { Updating: close an open Tekan window first so its files can be replaced. }
+  if FileExists(ExpandConstant('{app}\Tekan.exe')) then
+    Exec(ExpandConstant('{app}\Tekan.exe'), '--stop', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+end;

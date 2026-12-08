@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tekan: acupressure you can follow</title>
+<meta name="description" content="Pick what is bothering you. Tekan shows the acupressure points on a 3D body, guides you through pressing each one, and says what is tradition and what studies found.">
+<meta name="theme-color" content="#231d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tekan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta property="og:title" content="Tekan: acupressure you can follow">
+<meta property="og:description" content="Pick a complaint, see the points on a 3D body, follow the pressing guide.">
+<meta property="og:image" content="https://juw12.github.io/tekan/icons/social.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app" data-view="home">
+  <header id="bar">
+    <a class="brand" href="#/" aria-label="Tekan">
+      <img src="./icons/seal.png" width="34" height="34" alt="">
+      <span class="brand-name">Tekan</span>
+    </a>
+    <div class="bar-actions">
+      <button type="button" id="lang" class="ghost"></button>
+      <button type="button" id="info" class="ghost round" aria-haspopup="dialog">i</button>
+    </div>
+  </header>
+  <section id="stage" aria-label="3D body">
+    <canvas id="body"></canvas>
+    <div id="labels"></div>
+    <p id="stage-note" hidden></p>
+    <div id="hud">
+      <button type="button" id="turn" class="hud-button"></button>
+      <button type="button" id="recentre" class="hud-button"></button>
+    </div>
+    <p id="hint"></p>
+  </section>
+  <main id="panel" tabindex="-1"></main>
+</div>
+<dialog id="safety" aria-labelledby="safety-title"></dialog>
+<dialog id="about" aria-labelledby="about-title"></dialog>
+<noscript><p style="padding:24px">Tekan needs JavaScript to show the 3D body.</p></noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
