@@ -40,6 +40,10 @@ The Android, Windows and Mac apps are a window around the live site, so they upd
 The same content as a chat: pick a complaint, get the points with a picture of each and the steps, and open the 3D
 guide from a button. The bot lives in the private bots repository and uses the pictures in `shots/`.
 
+Commands: `/tekan` (the complaints), `/tekan headache`, `/point LI4`, `/safety`; in Indonesian `/keluhan`,
+`/titik`, `/aman`. The bot keeps nothing about who asks what. It is built and deployed (8 Dec 2026) but not
+started yet: it has no public address until its token is set.
+
 ## Run it yourself
 
 No build step. Serve the folder and open it:

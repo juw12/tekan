@@ -14,8 +14,8 @@ Rubric: tekan_v1 (frozen 2026-12-07 before any UI was written). MAX_ROUNDS 5, DO
 - [x] 3. App: index.html, styles.css, app.js, manifest, service worker, icons, version history
 - [x] 4. Gates G1-G8 (tools/gates.py), captures at 390 and 1440, v0 score, rounds
 - [x] 5. Point pictures for the bot (shots/<point>.jpg)
-- [ ] 6. Repo juw12/tekan, security audit, Pages, live check, four versions
-- [ ] 7. Bot in juw12/bots: bot + checks + README + version, PR, merge, deploy
+- [x] 6. Repo juw12/tekan, security audit, Pages, live check, four versions
+- [x] 7. Bot in juw12/bots: bot + checks + README + version, PR, merge, deploy (#97, 0.52.0; waits for its token)
 - [ ] 8. Sync: repo facts, profile README, portfolio card, landing page, Obsidian, Cairn
 - [ ] 9. Final report
 
@@ -33,6 +33,13 @@ Rubric: tekan_v1 (frozen 2026-12-07 before any UI was written). MAX_ROUNDS 5, DO
   (tools/place_points.py) and checked by eye on gridded pictures.
 - Assumed: the bot lives in the private monorepo juw12/bots as a new bot (earlier decision: one Worker, each bot its own
   id, address and token). Its BotFather token can only come from Juwen, so the bot ships deployed and waiting for it.
+- Assumed: like Juwen's other bots, the Tekan bot answers in one linked place (a group or his own chat), not to anyone
+  who finds it. A bot open to the public is a different design (no link code) and is left for him to ask for.
+- Assumed: the bots repo's rule "no line longer than 90 characters" is not asked of Tekan's answers: they are
+  sentences (where a point is, how to press), Telegram wraps them. Their length is checked instead (a message, a caption).
+- Assumed: the bot's clock round is ten past and twenty to the hour outside 10:00-19:00, the only slot that kept the
+  Worker under its 50 questions to D1 a round once the sell bot (merged the same morning) had taken five past.
+- Assumed: the open Dependabot pull request in juw12/tekan (workflow action bumps) is left for Juwen to merge.
 - Assumed: look = warm paper and ink, cinnabar red accent, jade secondary, system serif headings, no web fonts.
 
 ## Rubric tekan_v1 (frozen)
