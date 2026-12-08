@@ -158,7 +158,10 @@ function renderAilment(ailment) {
     <div class="box">
       <h3>${escapeHtml(text("evidence"))} ${levelChip(ailment.evidence.level)}</h3>
       <p>${escapeHtml(say(ailment.evidence.text))}</p>
-      <a class="src" href="${source.url}" target="_blank" rel="noopener">${escapeHtml(text("source"))}: ${escapeHtml(source.label)}</a>
+      <p class="fine">${escapeHtml(text("comboNote"))}</p>
+      <a class="src" href="${source.url}" target="_blank" rel="noopener">${escapeHtml(
+        text(ailment.evidence.level === "traditional" ? "background" : "source"),
+      )}: ${escapeHtml(source.label)}</a>
     </div>
     <div class="box doctor">
       <h3>${escapeHtml(text("doctor"))}</h3>

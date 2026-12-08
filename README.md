@@ -12,7 +12,8 @@ with the source, and says when to see a doctor.
 
 - 13 everyday complaints: tension headache, nausea, trouble falling asleep, stress, stiff neck, lower back ache,
   period cramps, indigestion, constipation, stuffy nose, tired eyes, low energy, common cold.
-- 26 points placed on a 3D body by the WHO standard locations (2008), each with its code, Chinese name and pinyin.
+- 26 points on a 3D body, each with its code, Chinese name and pinyin: 23 by the WHO standard locations (2008) and
+  three extra points outside it (Yintang, Taiyang, Anmian) by their usual textbook location.
 - A guided session: the camera flies to the point, a thumb shows where and how to press, a ring counts the seconds,
   and the cue follows a slow breath. Left side, then right side, then the next point.
 - A dotted line from a far point to where the problem is felt, with the traditional reason for the link.
@@ -52,9 +53,14 @@ only site it loads from is its own address on GitHub Pages, which sees your IP a
 
 ## Limits
 
-- The points were placed by measurement on this one body model and checked by eye and by the gates. No acupuncturist
-  or other practitioner has reviewed them.
-- The studies cited tested their own protocols. Tekan's routines were not tested as the combinations shown here.
+- The points were placed by measurement on this one body model and checked by eye and by the gates. The wording of
+  all 23 standard points was compared with the WHO text on 8 Dec 2026 (three lines were made more exact). No
+  acupuncturist or other practitioner has reviewed the placement: [docs/point-audit.md](docs/point-audit.md) is the
+  list for that review, with two points marked as doubtful (ST25 may sit a little too far out, and the height of
+  BL23 cannot be counted on a body with no spine).
+- The studies cited tested their own protocols. Tekan's routines were not tested as the combinations shown here,
+  and the app says so under every complaint. Seven complaints are marked "Traditional use": Tekan cites no trial
+  for them, and the link there is labelled "Background", not "Source".
 - The finger-width ruler is drawn for 10 of the 26 points, the ones measured from a landmark.
 - The Windows, Mac and Android apps were built and checked by the build service only. None has been started on a real
   computer or phone yet, and the Telegram bot has not answered a real chat.
@@ -70,7 +76,7 @@ python -m http.server 8000
 Checks (needs Python with Playwright):
 
 ```
-python tools/gates.py          # the eight hard gates
+python tools/gates.py          # the eight hard gates (also run on every change by .github/workflows/gates.yml)
 python tools/shoot.py          # pictures of the main screens
 python tools/place_points.py   # re-place the points on the mesh
 ```
@@ -83,18 +89,21 @@ every point sits within 3 mm of the skin, in the right part of the body, the sam
 
 ## Sources
 
-The evidence lines cite these. Each title, journal and year was checked against PubMed or the DOI registry:
+The evidence lines cite these. Each abstract was read on PubMed (Hsieh in full on PMC) on 8 Dec 2026 and the wording
+in the app was set to what it says:
 
-- Lee, Chan, Fan. Cochrane Database of Systematic Reviews, 2015 (cited for nausea)
+- Lee et al. Cochrane Database of Systematic Reviews, 2025, the update of the 2015 review (cited for nausea)
 - Hsieh et al. BMJ, 2006 (cited for lower back ache)
 - Zick et al. JAMA Oncology, 2016 (cited for low energy)
 - Au et al. Acupuncture in Medicine, 2015 (cited for stress)
 - Smith et al. Cochrane Database of Systematic Reviews, 2016 (cited for period cramps)
-- Song et al., 2015, a systematic review of self-acupressure (cited where a complaint has little research of its own)
+- Song et al. Complementary Therapies in Medicine, 2015, a systematic review of self-acupressure (background where a
+  complaint has little or no research of its own)
 
 Links are in the app under "About and safety".
 
 ## Credits and licence
 
-Code: MIT, see [LICENSE](LICENSE). Body model: MakeHuman base mesh, CC0. 3D engine: three.js, MIT.
+Code: MIT, see [LICENSE](LICENSE). Body model: MakeHuman base mesh, CC0 (read in MakeHuman's own licence file; the
+model in the app rebuilds byte for byte from their file). 3D engine: three.js, MIT.
 Details in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Version history: [CHANGELOG.md](CHANGELOG.md).

@@ -1,0 +1,50 @@
+name: Tekan gates
+
+# Runs the eight hard gates (tools/gates.py) on every change to the app, in a headless browser on a build machine,
+# and keeps pictures of the evidence box at phone width. The exit code of gates.py is the number of failed gates.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "android/**"
+      - "desktop/**"
+      - "**.md"
+  pull_request:
+    paths-ignore:
+      - "android/**"
+      - "desktop/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and its Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install chromium
+      - name: The eight gates
+        run: python tools/gates.py
+      - name: Pictures of the evidence box and the main phone screens
+        if: always()
+        run: python tools/shoot.py evidence_390 evidence_id_390 evidence_nausea_390 ailment_390 home_390
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tekan-gates
+          path: |
+            tools/out/gates.json
+            tools/out/shot_*.png
+          if-no-files-found: warn

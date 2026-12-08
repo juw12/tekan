@@ -2,10 +2,12 @@
 // One file, read by the app (app.js) and by the Telegram bot. Plain data, no code.
 //
 // Locations follow the WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008),
-// rewritten in everyday words. "Traditional view" lines say what Chinese medicine teaches; "studies" lines
+// rewritten in everyday words. Three points are "extra" points outside that standard's 361: Yintang and
+// Taiyang (named in the WHO nomenclature of 1991) and Anmian; those follow the usual textbook location.
+// Every "find" line was read against the WHO wording on 8 Dec 2026 (docs/point-audit.md). "Traditional view" lines say what Chinese medicine teaches; "studies" lines
 // say what trials found, each with its source. Nothing here promises a cure.
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 
 // technique: hold = steady pressure, circle = small circles, squeeze = pinch between thumb and finger
 // side: both = one on each side of the body, mid = on the midline
@@ -78,8 +80,8 @@ export const POINTS = {
     code: "HT7", hanzi: "神门", pinyin: "Shénmén", side: "both", technique: "hold", seconds: 45,
     name: { en: "Spirit Gate", id: "Gerbang Jiwa" },
     find: {
-      en: "On the palm side of the wrist crease, in line with the little finger, in the small hollow beside the tendon.",
-      id: "Di lipatan pergelangan sisi telapak, segaris dengan kelingking, di cekungan kecil di samping urat.",
+      en: "On the palm side of the wrist crease, in line with the little finger, in the small hollow on the thumb side of the tendon you feel there.",
+      id: "Di lipatan pergelangan sisi telapak, segaris dengan kelingking, di cekungan kecil di sisi ibu jari dari urat yang teraba di situ.",
     },
     press: {
       en: "Press lightly with your thumb. This spot is small and tender: light pressure is enough.",
@@ -90,8 +92,8 @@ export const POINTS = {
     code: "SI3", hanzi: "后溪", pinyin: "Hòuxī", side: "both", technique: "hold", seconds: 45,
     name: { en: "Back Stream", id: "Sungai Belakang" },
     find: {
-      en: "Make a loose fist. On the little-finger edge of the hand, at the end of the main palm crease, just below the knuckle.",
-      id: "Kepalkan tangan dengan longgar. Di tepi tangan sisi kelingking, di ujung garis telapak utama, tepat di bawah buku jari.",
+      en: "Make a loose fist. On the little-finger edge of the hand, at the end of the main palm crease, just behind the little-finger knuckle (on its wrist side).",
+      id: "Kepalkan tangan dengan longgar. Di tepi tangan sisi kelingking, di ujung garis telapak utama, tepat di belakang buku jari kelingking (di sisi yang mengarah ke pergelangan).",
     },
     press: {
       en: "Press in with your thumbnail side or a knuckle while slowly turning your head left and right.",
@@ -102,8 +104,8 @@ export const POINTS = {
     code: "EX-HN3", hanzi: "印堂", pinyin: "Yìntáng", side: "mid", technique: "circle", seconds: 60,
     name: { en: "Hall of Impression", id: "Balai Kesan" },
     find: {
-      en: "Exactly between the eyebrows, where the bridge of the nose meets the forehead.",
-      id: "Tepat di antara kedua alis, di tempat pangkal hidung bertemu dahi.",
+      en: "On the forehead, exactly midway between the inner ends of the two eyebrows.",
+      id: "Di dahi, tepat di tengah antara ujung dalam kedua alis.",
     },
     press: {
       en: "Rest a middle finger on it and make slow, light circles. Close your eyes and let the jaw loosen.",
@@ -338,8 +340,8 @@ export const POINTS = {
 // Sources that were opened and read for this file. Evidence lines may only cite these.
 export const SOURCES = {
   cochranePc6: {
-    label: "Lee, Chan, Fan. Cochrane Database of Systematic Reviews, 2015",
-    url: "https://doi.org/10.1002/14651858.CD003281.pub4",
+    label: "Lee et al. Cochrane Database of Systematic Reviews, 2025",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12427171/",
   },
   hsieh2006: {
     label: "Hsieh et al. BMJ, 2006",
@@ -408,8 +410,8 @@ export const AILMENTS = [
     evidence: {
       level: "studied", source: "cochranePc6",
       text: {
-        en: "The best-studied point in this app. A Cochrane review found that stimulating PC6 reduced nausea and vomiting after surgery compared with a sham treatment, and did about as well as anti-sickness drugs.",
-        id: "Titik yang paling banyak diteliti di aplikasi ini. Tinjauan Cochrane menemukan bahwa rangsangan PC6 mengurangi mual dan muntah setelah operasi dibanding perlakuan pura-pura, dan hasilnya kurang lebih setara obat anti mual.",
+        en: "The best-studied point in this app. A Cochrane review, updated in 2025 with 77 trials, found that stimulating PC6, with needles or without (pressure wristbands, for example), may reduce nausea and vomiting after surgery compared with a sham treatment. The authors rate their confidence in that as low, and the trials were not about travel sickness.",
+        id: "Titik yang paling banyak diteliti di aplikasi ini. Tinjauan Cochrane, diperbarui pada 2025 dengan 77 uji, menemukan bahwa rangsangan PC6, dengan jarum atau tanpa jarum (misalnya gelang tekan), mungkin mengurangi mual dan muntah setelah operasi dibanding perlakuan pura-pura. Penulisnya menilai keyakinan atas hasil itu rendah, dan uji-uji itu bukan tentang mabuk perjalanan.",
       },
     },
     doctor: {
@@ -458,8 +460,8 @@ export const AILMENTS = [
     evidence: {
       level: "studied", source: "au2015",
       text: {
-        en: "A 2015 meta-analysis found that acupressure gave short-term relief of anxiety, mostly in people waiting for a medical procedure. It was not tested as a treatment for anxiety disorders.",
-        id: "Meta-analisis 2015 menemukan akupresur meredakan cemas dalam jangka pendek, terutama pada orang yang menunggu tindakan medis. Ini tidak diuji sebagai terapi gangguan cemas.",
+        en: "A 2015 meta-analysis of five trials found that acupressure eased anxiety straight away in adults waiting for surgery or another treatment. It was not tested as a treatment for anxiety disorders.",
+        id: "Meta-analisis 2015 atas lima uji menemukan akupresur langsung meredakan cemas pada orang dewasa yang menunggu operasi atau tindakan lain. Ini tidak diuji sebagai terapi gangguan cemas.",
       },
     },
     doctor: {
@@ -506,8 +508,8 @@ export const AILMENTS = [
     evidence: {
       level: "studied", source: "hsieh2006",
       text: {
-        en: "In a randomised trial published in the BMJ, acupressure given by trained therapists reduced low back pain more than physical therapy, and the benefit was still there six months later. That was therapist treatment, not self-pressure.",
-        id: "Dalam uji acak yang terbit di BMJ, akupresur oleh terapis terlatih mengurangi nyeri punggung bawah lebih baik daripada fisioterapi, dan manfaatnya masih ada enam bulan kemudian. Itu perawatan oleh terapis, bukan tekanan sendiri.",
+        en: "In a randomised trial published in the BMJ (129 people with long-lasting low back pain), six sessions of acupressure from one senior therapist reduced pain and disability more than physical therapy, and the benefit was still there six months later. That was therapist treatment, not self-pressure.",
+        id: "Dalam uji acak yang terbit di BMJ (129 orang dengan nyeri punggung bawah menahun), enam sesi akupresur oleh satu terapis senior mengurangi nyeri dan keterbatasan gerak lebih baik daripada fisioterapi, dan manfaatnya masih ada enam bulan kemudian. Itu perawatan oleh terapis, bukan tekanan sendiri.",
       },
     },
     doctor: {
@@ -676,8 +678,8 @@ export const AILMENTS = [
     evidence: {
       level: "traditional", source: "song2015",
       text: {
-        en: "Traditional use only: there are no good trials showing that finger pressure shortens a cold. Rest and fluids come first.",
-        id: "Hanya berdasarkan tradisi: belum ada uji yang baik yang menunjukkan tekanan jari mempersingkat pilek. Istirahat dan minum tetap yang utama.",
+        en: "Traditional use only: Tekan found no good trial showing that finger pressure shortens a cold. Rest and fluids come first.",
+        id: "Hanya berdasarkan tradisi: Tekan tidak menemukan uji yang baik yang menunjukkan tekanan jari mempersingkat pilek. Istirahat dan minum tetap yang utama.",
       },
     },
     doctor: {

@@ -1,5 +1,5 @@
 // Offline copy of the app. Bump CACHE with every release (it follows VERSION in data.js).
-const CACHE = "tekan-1.0.0";
+const CACHE = "tekan-1.0.1";
 const FILES = [
   "./",
   "./index.html",
