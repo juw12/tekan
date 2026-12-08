@@ -62,8 +62,10 @@ only site it loads from is its own address on GitHub Pages, which sees your IP a
   and the app says so under every complaint. Seven complaints are marked "Traditional use": Tekan cites no trial
   for them, and the link there is labelled "Background", not "Source".
 - The finger-width ruler is drawn for 10 of the 26 points, the ones measured from a landmark.
-- The Windows, Mac and Android apps were built and checked by the build service only. None has been started on a real
-  computer or phone yet, and the Telegram bot has not answered a real chat.
+- The Windows app was started on one real Windows PC on 8 Dec 2026. Version 1.0.0 showed its "can't reach the
+  internet" page there, behind a company proxy, although the site was reachable. Version 1.0.1 lets the window itself
+  decide and opened Tekan on the same PC. The Mac apps were started only on GitHub's Mac machines and the Android app
+  only on an emulator, not yet on a person's Mac or phone. The Telegram bot has not answered a real chat.
 
 ## Run it yourself
 

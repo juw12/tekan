@@ -77,6 +77,8 @@ jobs:
         run: python desktop/build.py --require-installer
       - name: Open the built app and check its window shows this commit's Tekan
         run: python desktop/smoke_test.py --built --local-site
+      - name: With nothing answering, the window shows the offline page
+        run: python desktop/smoke_test.py --built --offline
       - name: Install with Tekan-Windows-Setup.exe, run it, uninstall it
         if: runner.os == 'Windows'
         shell: pwsh

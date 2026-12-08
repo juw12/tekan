@@ -89,3 +89,35 @@ Judges disagreed with a choice I kept: one v0 judge wanted bigger home markers; 
 Left by the judges for a later version (not done, not claimed): a ruler for the other 16 points; an "I need more time"
 button and a ring that grows and shrinks with the breath; a line saying the multi-point routines were not tested as
 combinations; a back-view hint for BL23, GB20 and Anmian; adjustable breath pace.
+
+## Round 2: closing the unverified items (8 Dec 2026)
+
+Not a scored round. No judge ran, so the score stays 8.60 for v1. This round only checked what the first report listed
+as not verified, and fixed what the checks found. Site version 1.0.1, desktop shell 1.0.1, bot 0.52.1.
+
+| item | what was done | result |
+|---|---|---|
+| point texts | every location line compared with the WHO 2008 standard text | 23 standard points agree; HT7, SI3 and Yintang lines made more exact; Yintang, Taiyang and Anmian are extra points outside that standard; ST25 may sit up to 8 mm too far out, BL23 height cannot be counted on this body; see docs/point-audit.md |
+| practitioner review | not done | still open; docs/point-audit.md has an empty column for it |
+| sources | all six read (PubMed abstracts, Hsieh in full) | nausea now cites the 2025 Cochrane update (77 trials, low confidence), not the 2015 one; wording fixed for nausea, stress, back and cold; the seven "Traditional use" links are labelled "Background" |
+| routines | not tested as combinations, and cannot be by me | the app and the bot now say so under every complaint |
+| body model licence | LICENSE.md of MakeHuman read; assets/body.bin rebuilt from the base mesh | CC0 confirmed; rebuild is byte-identical |
+| gates | moved to a GitHub Windows runner, run on every change (.github/workflows/gates.yml) | 8/8 on 1.0.1 |
+| Windows app | released 1.0.0 file started plainly on Juwen's Windows 10 PC | BUG: showed "can't reach the internet" behind the company proxy while the window could load the site. Fixed: the window decides, no separate request. The build of the fix (run 47981472852) opened Tekan on the same PC |
+| smoke test | it skipped the code path that failed | now makes the app's own request fail in every run, plus an offline run; passes on Windows, macOS Apple silicon and macOS Intel runners |
+| macOS app | started on GitHub's Mac runners only | not started on a person's Mac; a handoff to the MacBook is waiting |
+| Android app | emulator only | not started on a real phone (no phone connected here) |
+| bot pictures | all 26 picture links fetched through the bot's own code against the live site | 26/26 answer as JPEG, same bytes as the repo |
+| bot in a real chat | not done | needs the BotFather token, which only Juwen can create |
+| signing-key repo | security audit run on juw12/web-shells-signing | gates pass; one medium finding by design (the keystore itself, private repo); Dependabot alerts turned on |
+
+- Assumed: the WHO wording was taken from quotes of the WHO PDF found by web search, not from a printed copy.
+- Assumed: citing the 2025 Cochrane update in place of the 2015 review is what Juwen wants, since PubMed marks the old
+  one as updated.
+- Assumed: turning on Dependabot alerts for the signing-key repo falls under the standing security gate.
+- Assumed: the gates may run on a GitHub runner instead of this PC, because the PC was over its load limit.
+- Assumed: one 12.7 MB download and app starts of about 15 s count as light work on this PC.
+- Assumed: the exact reason the packed app's own request failed behind the proxy does not need pinning down, since the
+  fix removes that request from the decision.
+- Assumed: the desktop shell fix is recorded as a line in the 1.0.1 entry of the version history, not as a new site
+  version, because the site itself did not change.
