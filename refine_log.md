@@ -16,8 +16,10 @@ Rubric: tekan_v1 (frozen 2026-12-07 before any UI was written). MAX_ROUNDS 5, DO
 - [x] 5. Point pictures for the bot (shots/<point>.jpg)
 - [x] 6. Repo juw12/tekan, security audit, Pages, live check, four versions
 - [x] 7. Bot in juw12/bots: bot + checks + README + version, PR, merge, deploy (#97, 0.52.0; waits for its token)
-- [ ] 8. Sync: repo facts, profile README, portfolio card, landing page, Obsidian, Cairn
-- [ ] 9. Final report
+- [x] 8. Sync: repo facts (unchanged), profile README (juw12/juw12 c9230ac), portfolio card (art 5eba1f9, catalog
+       juw12/projects 398dd09, sync run 47975647366), landing page juw12.github.io/p/tekan/ (site 081469b),
+       signing list (web-shells-signing 4c6f5d5), Obsidian and Cairn through remember.py
+- [x] 9. Final report
 
 ## Assumptions
 
@@ -40,6 +42,8 @@ Rubric: tekan_v1 (frozen 2026-12-07 before any UI was written). MAX_ROUNDS 5, DO
 - Assumed: the bot's clock round is ten past and twenty to the hour outside 10:00-19:00, the only slot that kept the
   Worker under its 50 questions to D1 a round once the sell bot (merged the same morning) had taken five past.
 - Assumed: the open Dependabot pull request in juw12/tekan (workflow action bumps) is left for Juwen to merge.
+- Assumed: the profile's "58 projects in progress" was a stale count (63 bullets, and the group headings add up to 63);
+  with Tekan it is set to 64, the number of bullets.
 - Assumed: look = warm paper and ink, cinnabar red accent, jade secondary, system serif headings, no web fonts.
 
 ## Rubric tekan_v1 (frozen)
