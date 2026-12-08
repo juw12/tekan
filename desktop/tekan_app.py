@@ -11,6 +11,11 @@ Tekan opens in the default browser instead.
 
 Opening Tekan while its window is open brings that window to the front; `Tekan --stop` closes it.
 
+The window always opens the site itself. Its engine has the system's proxy, its certificates and the copy an
+earlier visit saved, so it shows Tekan in places where a request made by this program gets no answer (a
+company network, 8 Dec 2026: the request failed, the window loaded). The "can't reach the internet" page is
+shown only when the window itself did not get Tekan.
+
 Automated checks: TEKAN_WINDOW_TEST=<report.json> makes the window write a report once the page has
 loaded and then close itself; TEKAN_DESKTOP_URL overrides the address.
 """
@@ -24,6 +29,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 import webbrowser
 
@@ -36,6 +42,11 @@ DARK_BACKGROUND = "#f4efe6"
 CONTROL_FILE = "window.json"
 SIZE_FILE = "window-size.json"
 TEST_TIMEOUT = 60
+# How long the window gets to show its first page before the offline page takes its place. Edge WebView2 says
+# when a load failed (its own error page); the Mac's WebKit says nothing, so there the wait is short when a
+# request of our own found no network either.
+FIRST_PAGE_WAIT = 45
+FIRST_PAGE_WAIT_NO_NETWORK = 12
 PAGE_SCRIPT = (
     "JSON.stringify({title: document.title, url: location.href, userAgent: navigator.userAgent,"
     " app: !!(document.body && document.body.children.length && document.scripts.length && document.body.innerText.trim().length + document.querySelectorAll('canvas').length > 0),"
@@ -147,13 +158,20 @@ def fit_size(size, work_area):
 
 
 def online(url, timeout=6):
-    """True when the Tekan site answers (the window then loads it; otherwise the offline page)."""
+    """A hint only: True when a request of our own gets an answer. The window decides what is shown."""
     try:
         request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "TekanDesktop/" + VERSION})
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return response.status < 500
+    except urllib.error.HTTPError:
+        return True  # something answered (a proxy that wants a sign-in, for one): there is a network
     except Exception:
         return False
+
+
+def is_web_page(address):
+    """False for the engine's own error page (chrome-error://...) and for an empty window."""
+    return str(address or "").startswith(("http://", "https://", "file:"))
 
 
 def offline_page():
@@ -345,11 +363,11 @@ def run_window(url, folder, report_path):
     webview.settings["ALLOW_DOWNLOADS"] = True
     webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True
 
-    start_url = url if (report_path or online(url)) else (offline_page() or url)
+    offline = offline_page()
     width, height = fit_size(saved_size(folder), screen_work_area())
     window = webview.create_window(
         TITLE,
-        start_url,
+        url,
         width=width,
         height=height,
         min_size=MIN_SIZE,
@@ -359,7 +377,24 @@ def run_window(url, folder, report_path):
         focus=not report_path,
     )
     control = WindowControl(folder, on_show=lambda: bring_to_front(window), on_quit=window.destroy)
-    state = {"tested": False}
+    state = {"tested": False, "offline": False}
+
+    def page_now():
+        try:
+            return json.loads(window.evaluate_js(PAGE_SCRIPT) or "{}")
+        except Exception as error:
+            return {"error": str(error)}
+
+    def show_offline():
+        if offline:
+            state["offline"] = True
+            window.load_url(offline)
+
+    def watch_first_page():
+        """WebKit on the Mac never finishes a load that failed: after the wait, the offline page."""
+        wait = FIRST_PAGE_WAIT if sys.platform == "win32" or online(url) else FIRST_PAGE_WAIT_NO_NETWORK
+        if not window.events.loaded.wait(wait):
+            show_offline()
 
     def remember_size():
         try:
@@ -376,18 +411,25 @@ def run_window(url, folder, report_path):
                 page = json.loads(window.evaluate_js(PAGE_SCRIPT) or "{}")
             except Exception as error:
                 page = {"error": str(error)}
-            # Wait until a fully loaded Tekan page stays put for a moment.
-            settled = settled + 1 if page.get("app") and page.get("ready") == "complete" else 0
+            # Wait until a fully loaded Tekan page (or the offline page) stays put for a moment.
+            there = page.get("app") or (state["offline"] and str(page.get("url") or "").startswith("file:"))
+            settled = settled + 1 if there and page.get("ready") == "complete" else 0
             if settled >= 3:
                 break
             time.sleep(0.5)
         renderer = gui
         if sys.platform == "win32":
             renderer = getattr(sys.modules.get("webview.platforms.winforms"), "renderer", gui)
-        write_report(report_path, method="window", toolkit=renderer, runtime=runtime, **page)
+        write_report(report_path, method="window", toolkit=renderer, runtime=runtime, offline=state["offline"], **page)
         window.destroy()
 
     def on_loaded():
+        page = page_now()
+        if not is_web_page(page.get("url")):
+            show_offline()  # the engine's own error page: the window could not load Tekan
+            return
+        if str(page.get("url") or "").startswith(url):
+            state["offline"] = False  # Tekan is there (the first time, or after "Try again")
         if report_path and not state["tested"]:
             state["tested"] = True
             threading.Thread(target=self_test, name="tekan-window-test", daemon=True).start()
@@ -400,7 +442,7 @@ def run_window(url, folder, report_path):
         base = os.path.dirname(os.path.abspath(report_path)) if report_path else folder
         storage = os.path.join(base, "WebView2")
     try:
-        webview.start(gui=gui, private_mode=False, storage_path=storage)
+        webview.start(watch_first_page, gui=gui, private_mode=False, storage_path=storage)
     except Exception as error:
         log("the window failed: %s" % error)
         return False

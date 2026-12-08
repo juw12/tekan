@@ -7,6 +7,7 @@
 - Stress and lower back: the study lines now say exactly who was studied and how.
 - Every complaint says that the cited studies did not test its exact set of points.
 - Where Tekan cites no trial, the link is labelled as background reading, not as a source.
+- Windows and Mac apps (1.0.1): the window opens Tekan on networks where version 1.0.0 said it could not reach the internet.
 
 ## 1.0.0 (2026-12-08): First release
 
