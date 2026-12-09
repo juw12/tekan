@@ -18,7 +18,7 @@
 #endif
 
 [Setup]
-AppId={{E81247BA-698B-569E-A6DE-E1E1C366EEFB}
+AppId={{9F21E1BE-24F0-58A3-92C8-64430602E7B1}
 AppName=Tekan
 AppVersion={#AppVersion}
 AppVerName=Tekan {#AppVersion}
