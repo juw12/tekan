@@ -1,0 +1,23 @@
+{
+  "blender": "5.3.1",
+  "inputs": {
+    ".blender-pass/manifest.json": "b0f8668e0528ff0ae41567520dae302b30af3ae086e568fd649e7df57b76746c",
+    "assets/scene-review/Pulse.blend": "649e67083b6d3edc329b4219a3399f75da2917d7dae39ad89660daa0635ef54a",
+    "assets/scene-review/Pulse.glb": "38b0cac35b2b5192fbd78b247229fc44fd1f413393b73e973f5ec8d0ed134cf1",
+    "assets/scene-review/Pulse.js": "2e1836971677275af932705c8d35086d8ffe8b9e18fb2485ef0c281a3608ac6f",
+    "body.js": "ba071999e02e71a1269a906715f940f185c85d71e32b92e9e4ba84934b19a6ef"
+  },
+  "opened": {
+    "assets/scene-review/Pulse.blend": {
+      "mesh_objects": 2,
+      "triangles": 120,
+      "vertices": 136
+    },
+    "assets/scene-review/Pulse.glb": {
+      "mesh_objects": 2,
+      "triangles": 120,
+      "vertices": 152
+    }
+  },
+  "schema": 1
+}

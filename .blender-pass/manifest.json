@@ -1,0 +1,16 @@
+{
+  "imports": [],
+  "scenes": [
+    {
+      "products": [
+        "assets/scene-review/Pulse.js",
+        "assets/scene-review/Pulse.glb"
+      ],
+      "source": "assets/scene-review/Pulse.blend"
+    }
+  ],
+  "version": 1,
+  "watch": [
+    "body.js"
+  ]
+}
