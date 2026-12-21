@@ -6,6 +6,7 @@ const FILES = [
   "./styles.css",
   "./app.js",
   "./body.js",
+  "./assets/scene-review/Pulse.js",
   "./data.js",
   "./strings.js",
   "./points_geo.js",

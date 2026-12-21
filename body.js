@@ -1,6 +1,7 @@
 // The 3D body: the figure, the point markers, the pressing thumb and the line from a far point to where the
 // complaint is felt. app.js tells it what to show; it knows nothing about complaints or languages.
 import * as THREE from "./vendor/three.module.min.js";
+import { makePulse } from './assets/scene-review/Pulse.js';
 import { POINT_GEO, REGION_GEO, GUIDE_GEO } from "./points_geo.js";
 
 const V3 = THREE.Vector3;
@@ -240,6 +241,8 @@ export async function createBody(canvas, labelLayer, options = {}) {
   scene.add(markerGroup);
   const dotGeometry = new THREE.SphereGeometry(1, 20, 14);
   const ringGeometry = new THREE.RingGeometry(1.55, 1.95, 40);
+  // One shared, flat focus glyph. Keep the direction guide and picking geometry separate.
+  const focusGeometry = makePulse(THREE);
   let markers = [];
   let active = null; // { id, side }
 
@@ -270,8 +273,8 @@ export async function createBody(canvas, labelLayer, options = {}) {
         );
         ghost.renderOrder = 5;
         const ring = new THREE.Mesh(
-          ringGeometry,
-          new THREE.MeshBasicMaterial({ color: 0xfff4e4, transparent: true, opacity: 0.9, side: THREE.DoubleSide }),
+          focusGeometry,
+          new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9, side: THREE.DoubleSide }),
         );
         ring.quaternion.setFromUnitVectors(new V3(0, 0, 1), place.n);
         group.add(core, ghost, ring);
